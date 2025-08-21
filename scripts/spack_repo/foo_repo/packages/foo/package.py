@@ -11,8 +11,12 @@ class Foo(CMakePackage):
     depends_on("c", type="build")
     depends_on("cxx", type="build")
     depends_on("fortran", type="build")
-    
-    # NOTE - this commented out line is what produces the message-less error
-    # depends_on("mpi")
+    depends_on("mpi")
 
     depends_on("cmake@3.14:", type="build")
+
+    # Try to build intel-oneapi-mkl (OK)
+    #depends_on("intel-oneapi-mkl threads=openmp")
+
+    # Try to build something that depends on intel-oneapi-mkl
+    depends_on("cblas")

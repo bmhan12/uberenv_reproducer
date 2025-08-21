@@ -44,3 +44,22 @@ spack:
       externals:
         - spec: mvapich2@2.3.7.gcc process_managers=auto %gcc@12.1.1
           prefix: /usr/tce/packages/mvapich2/mvapich2-2.3.7-gcc-12.1.1-magic
+
+    blas:
+      require:
+      - "intel-oneapi-mkl threads=openmp %c=gcc@12.1.1"
+    lapack:
+      require:
+      - "intel-oneapi-mkl threads=openmp %c=gcc@12.1.1"
+
+    intel-oneapi-mkl:
+      externals:
+        - spec: intel-oneapi-mkl@2022.1.0 threads=openmp %gcc@12.1.1
+          prefix: /usr/tce/packages/mkl/mkl-2022.1.0/
+      buildable: False
+
+    cmake:
+      buildable: false
+      externals:
+      - spec: cmake@3.23.1
+        prefix: /usr/tce/packages/cmake/cmake-3.23.1
