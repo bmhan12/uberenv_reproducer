@@ -1,0 +1,11 @@
+name: Pull Docker Image
+
+on:
+  push:
+
+jobs:
+  pull-docker-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull nginx image
+        run: docker pull nginx:latest
