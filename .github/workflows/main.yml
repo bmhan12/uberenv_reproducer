@@ -7,5 +7,9 @@ jobs:
   pull-docker-image:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - name: Pull nginx image
         run: docker pull nginx:latest
